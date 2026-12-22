@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students &amp; Counsellors — Admin CMS — Arthaprakriya Advisors LLP</title>
+  <meta name="description" content="Manage student profiles and counsellor advisors in the Arthaprakriya Advisors Admin CMS.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23002B1C%27/%3E%3Cpath d=%27M16 7L5 13l11 6 9-4.9V21h2V13L16 7zm-6 9.5v4.2c0 2 2.7 3.8 6 3.8s6-1.8 6-3.8v-4.2l-6 3.3-6-3.3z%27 fill=%27%23FDBA45%27/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#002B1C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#184231',
+        'light-on-primary-container': '#83AE98',
+        'light-secondary': '#7F5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDBA45',
+        'light-on-secondary-container': '#432C00',
+        'light-tertiary': '#002C1B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00442D',
+        'light-on-tertiary-container': '#74B292',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4FBF5',
+        'light-on-background': '#161D19',
+        'light-surface': '#F4FBF5',
+        'light-surface-dim': '#D5DCD6',
+        'light-surface-bright': '#F4FBF5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF5EF',
+        'light-surface-container': '#E9F0E9',
+        'light-surface-container-high': '#E3EAE4',
+        'light-surface-container-highest': '#DDE4DE',
+        'light-on-surface': '#161D19',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414944',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#2B322E',
+        'light-inverse-on-surface': '#ECF2EC',
+        'light-inverse-primary': '#A4D0B9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'marquee-cycle': '28000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'marquee-cycle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'marquee-cycle': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="sticky top-0 z-40 bg-light-primary text-light-on-primary border-b border-light-tertiary-container">
+      <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary leading-tight">Admin CMS</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary-container uppercase">Arthaprakriya</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <a href="../counselling-mobile/CounsellingMobile.html" aria-label="View public team" class="w-9 h-9 rounded-full bg-light-primary-container border border-light-tertiary-container flex items-center justify-center text-light-on-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+          </a>
+          <button type="button" id="m-admin-menu-btn" aria-label="Toggle admin menu" aria-expanded="false" class="w-9 h-9 rounded-full bg-light-primary-container border border-light-tertiary-container flex items-center justify-center text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="m-admin-drawer" hidden aria-label="Admin mobile menu" class="px-gutter-md pb-gutter-md pt-gutter-xs border-t border-light-tertiary-container bg-light-primary-container flex flex-col gap-1">
+        <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" data-design-text-token="label-md" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-primary-container">Overview</a>
+        <a href="../admin-colleges-mobile/AdminCollegesMobile.html" data-design-text-token="label-md" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-primary-container">Colleges &amp; Cities</a>
+        <a href="../admin-courses-mobile/AdminCoursesMobile.html" data-design-text-token="label-md" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-primary-container">Courses &amp; Categories</a>
+        <a href="../admin-matcher-mobile/AdminMatcherMobile.html" data-design-text-token="label-md" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-primary-container">Find Matches &amp; Rules</a>
+        <a href="../admin-cms-mobile/AdminCmsMobile.html" data-design-text-token="label-md" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-primary-container">Website Content</a>
+        <a href="../admin-enquiries-mobile/AdminEnquiriesMobile.html" data-design-text-token="label-md" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-primary-container">Student Enquiries</a>
+        <a href="../admin-people-mobile/AdminPeopleMobile.html" data-design-text-token="label-md" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-primary bg-light-primary">Students &amp; Counsellors</a>
+        <a href="../admin-supabase-mobile/AdminSupabaseMobile.html" data-design-text-token="label-md" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-primary-container">Supabase Backend</a>
+        <a href="../admin-login-mobile/AdminLoginMobile.html" data-design-text-token="label-md" class="px-3 py-2 rounded-md font-label text-label-md text-light-secondary-container">Sign out</a>
+      </nav>
+
+      <div class="bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-2 border-t border-light-outline-variant flex items-center gap-gutter-xs overflow-x-auto">
+        <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" data-design-text-token="label-sm" class="shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Overview</a>
+        <a href="../admin-colleges-mobile/AdminCollegesMobile.html" data-design-text-token="label-sm" class="shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Colleges</a>
+        <a href="../admin-courses-mobile/AdminCoursesMobile.html" data-design-text-token="label-sm" class="shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Courses</a>
+        <a href="../admin-matcher-mobile/AdminMatcherMobile.html" data-design-text-token="label-sm" class="shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Matcher</a>
+        <a href="../admin-cms-mobile/AdminCmsMobile.html" data-design-text-token="label-sm" class="shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">CMS</a>
+        <a href="../admin-enquiries-mobile/AdminEnquiriesMobile.html" data-design-text-token="label-sm" class="shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Enquiries</a>
+        <a href="../admin-people-mobile/AdminPeopleMobile.html" data-design-text-token="label-sm" class="shrink-0 px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">People</a>
+        <a href="../admin-supabase-mobile/AdminSupabaseMobile.html" data-design-text-token="label-sm" class="shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Supabase</a>
+      </div>
+    </header>
+
+    <div id="m-toast" hidden role="status" class="mx-gutter-md mt-gutter-md rounded-lg bg-light-primary text-light-on-primary px-gutter-md py-2 flex items-center justify-between gap-gutter-sm">
+      <span id="m-toast-msg" data-design-text-token="body-sm" class="font-body text-body-sm">Profile updated.</span>
+      <button type="button" id="m-close-toast" aria-label="Close" class="text-light-secondary-container">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-1">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary uppercase tracking-wider">People Directory</span>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Students &amp; Counsellors</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Manage advisor profiles shown on Free Counselling and review registered students.</p>
+      </div>
+
+      <!-- Segment Switch -->
+      <div class="grid grid-cols-2 gap-gutter-xs p-1 rounded-full bg-light-surface-container-high">
+        <button type="button" id="tab-counsellors" data-design-text-token="label-md" class="py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Counsellors</button>
+        <button type="button" id="tab-students" data-design-text-token="label-md" class="py-2 rounded-full text-light-on-surface-variant font-label text-label-md">Students</button>
+      </div>
+
+      <!-- Counsellors Panel -->
+      <section id="panel-counsellors" class="flex flex-col gap-gutter-md">
+        <div id="counsellors-list" class="flex flex-col gap-gutter-sm"></div>
+        <form id="counsellor-form" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Add Counsellor</span>
+          <input id="cns-name" required placeholder="Full name" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm">
+          <input id="cns-spec" required placeholder="Specialty (e.g. Engineering Admissions)" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm">
+          <button type="submit" data-design-text-token="label-md" class="py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Add Counsellor</button>
+        </form>
+      </section>
+
+      <!-- Students Panel -->
+      <section id="panel-students" hidden class="flex flex-col gap-gutter-md">
+        <div id="students-list" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="363535980ca3400c===../../images/counsellor_vidya.jpg|||c81d073d561f2ff2===../../images/counsellor_kumar.jpg|||42488083389a22f5===../../images/counsellor_hema.jpg|||363535980ca3400c===../../images/counsellor_vidya.jpg|||363535980ca3400c===../../images/counsellor_vidya.jpg">
+    (function () {
+      var STORE_KEY = 'arthaprakriya_cms_v1';
+      var DEFAULT_COUNSELLORS = [
+        { id: 'cns1', name: 'Vidya Menon', specialty: 'Engineering & AI Admissions', exp: '9 yrs exp', photo: 'https://lh3.googleusercontent.com/aida/ALJJyrCaYkMuhwLjOoMx4rE9_mnUHfiDOBId-dkVmDoN3sloK9zcutd0hJj8R3nVYdIwYixBRQyfn08uVLgXbxE7Hhb6vSPhK-Yb1ba2NSlaz1EUj7_jFpSQMwKfpzHWp-tBOT7CSEYSh2r8q1KreXOJTz2K0hqqAl6td4vWQ-EpSC628uCxZHjNKImRE2a6Ovb9dScaf91CNWG0H7WS-sjdRx-VO1G6eXLC4GPFcp8BmMcP0lHoZwBn6_Cm91M' },
+        { id: 'cns2', name: 'Dr. Kumaravel S.', specialty: 'Medical & Allied Health', exp: '12 yrs exp', photo: 'https://lh3.googleusercontent.com/aida/ALJJyrAKQAkgNpHdzsRIOdhzE3T0dgXim2PjvMB3zOQSz5cv5u1uZiggu5jofqTB0ymM-JlmkJOltlsU52ClGMi-YqzN6JdH1FYxBuBvEYV_i91FPcApqOqTMJKOsxxtld5nuZAMw0J9TkC9kOsBf74_ct0lEgnBz-LFej6kbEqlRduydlPVaPuTiMF9karLfqU_JgDq3YCWOtKymGEJaAFbIM9KJlJM4A0qPvanniQzPdldae6Sc509dN35b3s' },
+        { id: 'cns3', name: 'Hema Iyer', specialty: 'Liberal Arts & Scholarships', exp: '7 yrs exp', photo: 'https://lh3.googleusercontent.com/aida/ALJJyrAHbOFKJVtRSSGC0zTgv68AczaYDU9y5WKxAkLp_Yw31IYB8eP-2LDbhdfeJNLBb_17rlBavsl3D_2-6zjFksekh4XpKnmQeCrs5Ze7gef-EsTMt0rIvm3hHzFJXByBodrQccrr84XUd1UU7lwttsu3LJ1zQHCGaXDmxETSzMr5dgWTwuZsLPwmsa5bi6xPCoy_DBvvEVp4GuKy-259x0k1a0PPNTuycLeTfEil45FPRe5WmyIpuv8V' }
+      ];
+      var DEFAULT_STUDENTS = [
+        { id: 'stu1', name: 'Ananya Deshmukh', email: 'ananya.d@example.com', target: 'B.E. Computer Science', city: 'Bengaluru' },
+        { id: 'stu2', name: 'Karthik Subramanian', email: 'karthik.s@example.com', target: 'MBBS / Allied Health', city: 'Chennai' },
+        { id: 'stu3', name: 'Meera Krishnan', email: 'meera.k@example.com', target: 'B.A. Economics', city: 'Kochi' }
+      ];
+
+      function load() {
+        try {
+          var raw = localStorage.getItem(STORE_KEY);
+          if (raw) {
+            var p = JSON.parse(raw);
+            if (!p.counsellors) p.counsellors = DEFAULT_COUNSELLORS.slice();
+            if (!p.students) p.students = DEFAULT_STUDENTS.slice();
+            return p;
+          }
+        } catch (e) {}
+        return { counsellors: DEFAULT_COUNSELLORS.slice(), students: DEFAULT_STUDENTS.slice() };
+      }
+
+      var state = load();
+
+      function save(msg) {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+        render();
+        if (msg) {
+          document.getElementById('m-toast-msg').textContent = msg;
+          document.getElementById('m-toast').hidden = false;
+        }
+      }
+
+      document.getElementById('m-close-toast').addEventListener('click', function () {
+        document.getElementById('m-toast').hidden = true;
+      });
+
+      var drawer = document.getElementById('m-admin-drawer');
+      var menuBtn = document.getElementById('m-admin-menu-btn');
+      menuBtn.addEventListener('click', function () {
+        var h = drawer.hidden;
+        drawer.hidden = !h;
+        menuBtn.setAttribute('aria-expanded', h ? 'true' : 'false');
+      });
+
+      var tabCns = document.getElementById('tab-counsellors');
+      var tabStu = document.getElementById('tab-students');
+      var panelCns = document.getElementById('panel-counsellors');
+      var panelStu = document.getElementById('panel-students');
+
+      tabCns.addEventListener('click', function () {
+        panelCns.hidden = false; panelStu.hidden = true;
+        tabCns.className = 'py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md';
+        tabStu.className = 'py-2 rounded-full text-light-on-surface-variant font-label text-label-md';
+      });
+      tabStu.addEventListener('click', function () {
+        panelCns.hidden = true; panelStu.hidden = false;
+        tabStu.className = 'py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md';
+        tabCns.className = 'py-2 rounded-full text-light-on-surface-variant font-label text-label-md';
+      });
+
+      function render() {
+        var cnsEl = document.getElementById('counsellors-list');
+        cnsEl.innerHTML = '';
+        state.counsellors.forEach(function (c) {
+          var card = document.createElement('div');
+          card.className = 'rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-sm';
+          card.innerHTML =
+            '<img src="' + (c.photo || 'https://lh3.googleusercontent.com/aida/ALJJyrCaYkMuhwLjOoMx4rE9_mnUHfiDOBId-dkVmDoN3sloK9zcutd0hJj8R3nVYdIwYixBRQyfn08uVLgXbxE7Hhb6vSPhK-Yb1ba2NSlaz1EUj7_jFpSQMwKfpzHWp-tBOT7CSEYSh2r8q1KreXOJTz2K0hqqAl6td4vWQ-EpSC628uCxZHjNKImRE2a6Ovb9dScaf91CNWG0H7WS-sjdRx-VO1G6eXLC4GPFcp8BmMcP0lHoZwBn6_Cm91M') + '" alt="' + c.name + '" class="w-12 h-12 rounded-full object-cover shrink-0 border border-light-outline-variant" />' +
+            '<div class="flex-1 min-w-0">' +
+              '<h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">' + c.name + '</h2>' +
+              '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">' + c.specialty + '</p>' +
+              '<span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">' + (c.exp || '5+ yrs exp') + '</span>' +
+            '</div>' +
+            '<button type="button" data-del-cns="' + c.id + '" data-design-text-token="label-sm" class="font-label text-label-sm text-light-error shrink-0">Remove</button>';
+          cnsEl.appendChild(card);
+        });
+
+        cnsEl.querySelectorAll('[data-del-cns]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.counsellors = state.counsellors.filter(function (x) { return x.id !== btn.dataset.delCns; });
+            save('Counsellor removed.');
+          });
+        });
+
+        var stuEl = document.getElementById('students-list');
+        stuEl.innerHTML = '';
+        state.students.forEach(function (s) {
+          var card = document.createElement('div');
+          card.className = 'rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-start justify-between gap-2';
+          card.innerHTML =
+            '<div>' +
+              '<h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">' + s.name + '</h2>' +
+              '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">' + s.email + '</p>' +
+              '<span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">' + s.target + ' • ' + s.city + '</span>' +
+            '</div>' +
+            '<button type="button" data-del-stu="' + s.id + '" data-design-text-token="label-sm" class="font-label text-label-sm text-light-error shrink-0">Remove</button>';
+          stuEl.appendChild(card);
+        });
+
+        stuEl.querySelectorAll('[data-del-stu]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.students = state.students.filter(function (x) { return x.id !== btn.dataset.delStu; });
+            save('Student profile removed.');
+          });
+        });
+      }
+
+      document.getElementById('counsellor-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.counsellors.push({
+          id: 'cns_' + Date.now(),
+          name: document.getElementById('cns-name').value.trim(),
+          specialty: document.getElementById('cns-spec').value.trim(),
+          exp: '5+ yrs exp',
+          photo: 'https://lh3.googleusercontent.com/aida/ALJJyrCaYkMuhwLjOoMx4rE9_mnUHfiDOBId-dkVmDoN3sloK9zcutd0hJj8R3nVYdIwYixBRQyfn08uVLgXbxE7Hhb6vSPhK-Yb1ba2NSlaz1EUj7_jFpSQMwKfpzHWp-tBOT7CSEYSh2r8q1KreXOJTz2K0hqqAl6td4vWQ-EpSC628uCxZHjNKImRE2a6Ovb9dScaf91CNWG0H7WS-sjdRx-VO1G6eXLC4GPFcp8BmMcP0lHoZwBn6_Cm91M'
+        });
+        this.reset();
+        save('Counsellor added to public team.');
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses &amp; Categories — Admin CMS — Arthaprakriya Advisors LLP</title>
+  <meta name="description" content="Manage degree courses, categories, durations, and tuition fees in the Arthaprakriya Advisors Admin CMS.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23002B1C%27/%3E%3Cpath d=%27M16 7L5 13l11 6 9-4.9V21h2V13L16 7zm-6 9.5v4.2c0 2 2.7 3.8 6 3.8s6-1.8 6-3.8v-4.2l-6 3.3-6-3.3z%27 fill=%27%23FDBA45%27/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#002B1C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#184231',
+        'light-on-primary-container': '#83AE98',
+        'light-secondary': '#7F5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDBA45',
+        'light-on-secondary-container': '#432C00',
+        'light-tertiary': '#002C1B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00442D',
+        'light-on-tertiary-container': '#74B292',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4FBF5',
+        'light-on-background': '#161D19',
+        'light-surface': '#F4FBF5',
+        'light-surface-dim': '#D5DCD6',
+        'light-surface-bright': '#F4FBF5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF5EF',
+        'light-surface-container': '#E9F0E9',
+        'light-surface-container-high': '#E3EAE4',
+        'light-surface-container-highest': '#DDE4DE',
+        'light-on-surface': '#161D19',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414944',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#2B322E',
+        'light-inverse-on-surface': '#ECF2EC',
+        'light-inverse-primary': '#A4D0B9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'marquee-cycle': '28000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'marquee-cycle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'marquee-cycle': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="sticky top-0 z-40 bg-light-primary text-light-on-primary border-b border-light-tertiary-container">
+      <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary leading-tight">Admin CMS</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary-container uppercase">Arthaprakriya</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <a href="../colleges-mobile/CollegesMobile.html" aria-label="View public site" class="w-9 h-9 rounded-full bg-light-primary-container border border-light-tertiary-container flex items-center justify-center text-light-on-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+          </a>
+          <button type="button" id="m-admin-menu-btn" aria-label="Toggle admin menu" aria-expanded="false" class="w-9 h-9 rounded-full bg-light-primary-container border border-light-tertiary-container flex items-center justify-center text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="m-admin-drawer" hidden aria-label="Admin mobile menu" class="px-gutter-md pb-gutter-md pt-gutter-xs border-t border-light-tertiary-container bg-light-primary-container flex flex-col gap-1">
+        <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" data-design-text-token="label-md" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-primary-container">Overview</a>
+        <a href="../admin-colleges-mobile/AdminCollegesMobile.html" data-design-text-token="label-md" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-primary-container">Colleges &amp; Cities</a>
+        <a href="../admin-courses-mobile/AdminCoursesMobile.html" data-design-text-token="label-md" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-primary bg-light-primary">Courses &amp; Categories</a>
+        <a href="../admin-matcher-mobile/AdminMatcherMobile.html" data-design-text-token="label-md" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-primary-container">Find Matches &amp; Rules</a>
+        <a href="../admin-cms-mobile/AdminCmsMobile.html" data-design-text-token="label-md" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-primary-container">Website Content</a>
+        <a href="../admin-enquiries-mobile/AdminEnquiriesMobile.html" data-design-text-token="label-md" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-primary-container">Student Enquiries</a>
+        <a href="../admin-people-mobile/AdminPeopleMobile.html" data-design-text-token="label-md" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-primary-container">Students &amp; Counsellors</a>
+        <a href="../admin-supabase-mobile/AdminSupabaseMobile.html" data-design-text-token="label-md" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-primary-container">Supabase Backend</a>
+        <a href="../admin-login-mobile/AdminLoginMobile.html" data-design-text-token="label-md" class="px-3 py-2 rounded-md font-label text-label-md text-light-secondary-container">Sign out</a>
+      </nav>
+
+      <div class="bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-2 border-t border-light-outline-variant flex items-center gap-gutter-xs overflow-x-auto">
+        <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" data-design-text-token="label-sm" class="shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Overview</a>
+        <a href="../admin-colleges-mobile/AdminCollegesMobile.html" data-design-text-token="label-sm" class="shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Colleges</a>
+        <a href="../admin-courses-mobile/AdminCoursesMobile.html" data-design-text-token="label-sm" class="shrink-0 px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Courses</a>
+        <a href="../admin-matcher-mobile/AdminMatcherMobile.html" data-design-text-token="label-sm" class="shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Matcher</a>
+        <a href="../admin-cms-mobile/AdminCmsMobile.html" data-design-text-token="label-sm" class="shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">CMS</a>
+        <a href="../admin-enquiries-mobile/AdminEnquiriesMobile.html" data-design-text-token="label-sm" class="shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Enquiries</a>
+        <a href="../admin-people-mobile/AdminPeopleMobile.html" data-design-text-token="label-sm" class="shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">People</a>
+        <a href="../admin-supabase-mobile/AdminSupabaseMobile.html" data-design-text-token="label-sm" class="shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Supabase</a>
+      </div>
+    </header>
+
+    <div id="m-toast" hidden role="status" class="mx-gutter-md mt-gutter-md rounded-lg bg-light-primary text-light-on-primary px-gutter-md py-2 flex items-center justify-between gap-gutter-sm">
+      <span id="m-toast-msg" data-design-text-token="body-sm" class="font-body text-body-sm">Saved to public store.</span>
+      <button type="button" id="m-close-toast" aria-label="Close" class="text-light-secondary-container">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-1">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary uppercase tracking-wider">Academic Catalog</span>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Courses &amp; Categories</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Manage undergraduate &amp; postgraduate programs and study categories.</p>
+      </div>
+
+      <!-- Add / Edit Course Form -->
+      <form id="course-form" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span id="course-form-title" data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Add New Course</span>
+          <button type="button" id="cancel-course-edit" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-light-error">Cancel edit</button>
+        </div>
+        <input type="hidden" id="crs-id" value>
+        <div>
+          <label for="crs-title" data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Course Title</label>
+          <input id="crs-title" required placeholder="e.g. B.E. Computer Science &amp; AI" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm">
+        </div>
+        <div>
+          <label for="crs-cat" data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Category</label>
+          <select id="crs-cat" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div>
+            <label for="crs-duration" data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Duration</label>
+            <input id="crs-duration" required value="4 Years" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm">
+          </div>
+          <div>
+            <label for="crs-fee" data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Avg. Fee</label>
+            <input id="crs-fee" required value="₹2.1L / yr" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm">
+          </div>
+        </div>
+        <button type="submit" id="course-submit-btn" data-design-text-token="label-md" class="mt-1 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Save Course</button>
+      </form>
+
+      <!-- Filter & Course List -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Active Courses</h2>
+          <span id="courses-count" data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant">0</span>
+        </div>
+        <select id="crs-filter" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-sm">
+          <option value="all">All Categories</option>
+        </select>
+        <div id="courses-list" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+
+      <!-- Course Categories -->
+      <section class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Course Categories</h2>
+        <form id="cat-form" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex gap-gutter-sm">
+          <input id="cat-name" required placeholder="New category name" class="flex-1 rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm">
+          <button type="submit" data-design-text-token="label-md" class="px-4 py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md shrink-0">Add</button>
+        </form>
+        <div id="categories-list" class="flex flex-wrap gap-gutter-xs"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var STORE_KEY = 'arthaprakriya_cms_v1';
+      var DEFAULT_CATS = ['Engineering & Technology', 'Medical & Health Sciences', 'Arts & Humanities', 'Management & Commerce'];
+      var DEFAULT_COURSES = [
+        { id: 'crs1', title: 'B.E. Computer Science & AI', category: 'Engineering & Technology', duration: '4 Years', fee: '₹2.4L / yr' },
+        { id: 'crs2', title: 'B.Sc. Nursing & Allied Health', category: 'Medical & Health Sciences', duration: '4 Years', fee: '₹1.9L / yr' },
+        { id: 'crs3', title: 'B.A. Economics & Public Policy', category: 'Arts & Humanities', duration: '3 Years', fee: '₹1.3L / yr' },
+        { id: 'crs4', title: 'BBA Business Analytics', category: 'Management & Commerce', duration: '3 Years', fee: '₹1.7L / yr' }
+      ];
+
+      function load() {
+        try {
+          var raw = localStorage.getItem(STORE_KEY);
+          if (raw) {
+            var p = JSON.parse(raw);
+            if (!p.categories) p.categories = DEFAULT_CATS.slice();
+            if (!p.courses) p.courses = DEFAULT_COURSES.slice();
+            return p;
+          }
+        } catch (e) {}
+        return { categories: DEFAULT_CATS.slice(), courses: DEFAULT_COURSES.slice() };
+      }
+
+      var state = load();
+
+      function save(msg) {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+        render();
+        if (msg) {
+          document.getElementById('m-toast-msg').textContent = msg;
+          document.getElementById('m-toast').hidden = false;
+        }
+      }
+
+      document.getElementById('m-close-toast').addEventListener('click', function () {
+        document.getElementById('m-toast').hidden = true;
+      });
+
+      var drawer = document.getElementById('m-admin-drawer');
+      var menuBtn = document.getElementById('m-admin-menu-btn');
+      menuBtn.addEventListener('click', function () {
+        var h = drawer.hidden;
+        drawer.hidden = !h;
+        menuBtn.setAttribute('aria-expanded', h ? 'true' : 'false');
+      });
+
+      function render() {
+        var catSelect = document.getElementById('crs-cat');
+        var filterSelect = document.getElementById('crs-filter');
+        var currentFilter = filterSelect.value || 'all';
+
+        catSelect.innerHTML = '';
+        filterSelect.innerHTML = '<option value="all">All Categories</option>';
+        state.categories.forEach(function (cat) {
+          var o1 = document.createElement('option');
+          o1.value = cat; o1.textContent = cat;
+          catSelect.appendChild(o1);
+          var o2 = document.createElement('option');
+          o2.value = cat; o2.textContent = cat;
+          filterSelect.appendChild(o2);
+        });
+        filterSelect.value = currentFilter;
+
+        var filtered = state.courses.filter(function (c) {
+          return currentFilter === 'all' || c.category === currentFilter;
+        });
+
+        document.getElementById('courses-count').textContent = filtered.length + ' courses';
+        var listEl = document.getElementById('courses-list');
+        listEl.innerHTML = '';
+        filtered.forEach(function (c) {
+          var card = document.createElement('div');
+          card.className = 'rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-2';
+          card.innerHTML =
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div>' +
+                '<h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">' + c.title + '</h3>' +
+                '<p data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">' + c.category + '</p>' +
+              '</div>' +
+              '<span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface shrink-0">' + c.fee + '</span>' +
+            '</div>' +
+            '<div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">' +
+              '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">' + (c.duration || '4 Years') + '</span>' +
+              '<div class="flex items-center gap-gutter-sm">' +
+                '<button type="button" data-edit="' + c.id + '" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Edit</button>' +
+                '<button type="button" data-del="' + c.id + '" data-design-text-token="label-sm" class="font-label text-label-sm text-light-error">Delete</button>' +
+              '</div>' +
+            '</div>';
+          listEl.appendChild(card);
+        });
+
+        listEl.querySelectorAll('[data-edit]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var item = state.courses.find(function (x) { return x.id === btn.dataset.edit; });
+            if (!item) return;
+            document.getElementById('crs-id').value = item.id;
+            document.getElementById('crs-title').value = item.title;
+            document.getElementById('crs-cat').value = item.category;
+            document.getElementById('crs-duration').value = item.duration || '4 Years';
+            document.getElementById('crs-fee').value = item.fee;
+            document.getElementById('course-form-title').textContent = 'Edit Course';
+            document.getElementById('course-submit-btn').textContent = 'Update Course';
+            document.getElementById('cancel-course-edit').hidden = false;
+          });
+        });
+
+        listEl.querySelectorAll('[data-del]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.courses = state.courses.filter(function (x) { return x.id !== btn.dataset.del; });
+            save('Course deleted.');
+          });
+        });
+
+        var catsEl = document.getElementById('categories-list');
+        catsEl.innerHTML = '';
+        state.categories.forEach(function (cat) {
+          var chip = document.createElement('div');
+          chip.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant';
+          chip.innerHTML =
+            '<span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">' + cat + '</span>' +
+            '<button type="button" data-del-cat="' + cat + '" aria-label="Remove ' + cat + '" class="text-light-error flex items-center">' +
+              '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>' +
+            '</button>';
+          catsEl.appendChild(chip);
+        });
+
+        catsEl.querySelectorAll('[data-del-cat]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.categories = state.categories.filter(function (x) { return x !== btn.dataset.delCat; });
+            save('Category removed.');
+          });
+        });
+      }
+
+      document.getElementById('cancel-course-edit').addEventListener('click', function () {
+        document.getElementById('course-form').reset();
+        document.getElementById('crs-id').value = '';
+        document.getElementById('course-form-title').textContent = 'Add New Course';
+        document.getElementById('course-submit-btn').textContent = 'Save Course';
+        this.hidden = true;
+      });
+
+      document.getElementById('course-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var id = document.getElementById('crs-id').value;
+        var payload = {
+          id: id || 'crs_' + Date.now(),
+          title: document.getElementById('crs-title').value.trim(),
+          category: document.getElementById('crs-cat').value,
+          duration: document.getElementById('crs-duration').value.trim(),
+          fee: document.getElementById('crs-fee').value.trim()
+        };
+        if (id) {
+          state.courses = state.courses.map(function (c) { return c.id === id ? payload : c; });
+        } else {
+          state.courses.unshift(payload);
+        }
+        this.reset();
+        document.getElementById('crs-id').value = '';
+        document.getElementById('course-form-title').textContent = 'Add New Course';
+        document.getElementById('course-submit-btn').textContent = 'Save Course';
+        document.getElementById('cancel-course-edit').hidden = true;
+        save(id ? 'Course updated.' : 'New course added.');
+      });
+
+      document.getElementById('cat-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var val = document.getElementById('cat-name').value.trim();
+        if (val && state.categories.indexOf(val) === -1) {
+          state.categories.push(val);
+          this.reset();
+          save('Category added.');
+        }
+      });
+
+      document.getElementById('crs-filter').addEventListener('change', render);
+      render();
+    })();
+  </script>
+
+
+</body></html>

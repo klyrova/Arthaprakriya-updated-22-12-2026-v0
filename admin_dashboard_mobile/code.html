@@ -1,0 +1,571 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Arthaprakriya Advisors LLP</title>
+  <meta name="description" content="Mobile Admin Dashboard for managing Arthaprakriya Advisors colleges, cities, courses, Find Matches rules, enquiries, and website content.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23002B1C%27/%3E%3Cpath d=%27M16 7L5 13l11 6 9-4.9V21h2V13L16 7zm-6 9.5v4.2c0 2 2.7 3.8 6 3.8s6-1.8 6-3.8v-4.2l-6 3.3-6-3.3z%27 fill=%27%23FDBA45%27/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#002B1C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#184231',
+        'light-on-primary-container': '#83AE98',
+        'light-secondary': '#7F5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDBA45',
+        'light-on-secondary-container': '#432C00',
+        'light-tertiary': '#002C1B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00442D',
+        'light-on-tertiary-container': '#74B292',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4FBF5',
+        'light-on-background': '#161D19',
+        'light-surface': '#F4FBF5',
+        'light-surface-dim': '#D5DCD6',
+        'light-surface-bright': '#F4FBF5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF5EF',
+        'light-surface-container': '#E9F0E9',
+        'light-surface-container-high': '#E3EAE4',
+        'light-surface-container-highest': '#DDE4DE',
+        'light-on-surface': '#161D19',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414944',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#2B322E',
+        'light-inverse-on-surface': '#ECF2EC',
+        'light-inverse-primary': '#A4D0B9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'marquee-cycle': '28000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'marquee-cycle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'marquee-cycle': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Admin Header -->
+    <header class="sticky top-0 z-40 bg-light-primary text-light-on-primary border-b border-light-tertiary-container">
+      <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary leading-tight">Admin CMS</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary-container uppercase">Arthaprakriya</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-xs relative">
+          <button type="button" id="m-notif-btn" aria-label="Enquiry notifications" aria-expanded="false" class="relative w-9 h-9 rounded-full bg-light-primary-container border border-light-tertiary-container flex items-center justify-center text-light-on-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">notifications</span>
+            <span id="m-notif-badge" hidden data-design-text-token="label-sm" class="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm flex items-center justify-center">1</span>
+          </button>
+          <a href="../home-mobile/HomeMobile.html" aria-label="View public site" class="w-9 h-9 rounded-full bg-light-primary-container border border-light-tertiary-container flex items-center justify-center text-light-on-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+          </a>
+          <button type="button" id="m-admin-menu-btn" aria-label="Toggle admin menu" aria-expanded="false" class="w-9 h-9 rounded-full bg-light-primary-container border border-light-tertiary-container flex items-center justify-center text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <div id="m-notif-popover" hidden class="absolute right-0 top-11 w-72 rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-xl p-gutter-md z-50 flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between pb-2 border-b border-light-outline-variant">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Enquiry Alerts</span>
+              <button type="button" id="m-mark-read-btn" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Mark read</button>
+            </div>
+            <div id="m-notif-list" class="flex flex-col gap-2 max-h-52 overflow-y-auto"></div>
+            <div class="pt-2 border-t border-light-outline-variant flex items-center justify-between gap-2">
+              <button type="button" id="m-sim-enq-btn" data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Simulate</button>
+              <a href="../admin-enquiries-mobile/AdminEnquiriesMobile.html" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">View all</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav id="m-admin-drawer" hidden aria-label="Admin mobile menu" class="px-gutter-md pb-gutter-md pt-gutter-xs border-t border-light-tertiary-container bg-light-primary-container flex flex-col gap-1">
+        <button type="button" data-mpanel="overview" class="m-nav-item px-3 py-2 rounded-md text-left font-label text-label-md text-light-on-primary bg-light-primary">Overview</button>
+        <button type="button" data-mpanel="colleges" class="m-nav-item px-3 py-2 rounded-md text-left font-label text-label-md text-light-on-primary-container">Colleges &amp; Cities</button>
+        <button type="button" data-mpanel="courses" class="m-nav-item px-3 py-2 rounded-md text-left font-label text-label-md text-light-on-primary-container">Courses &amp; Categories</button>
+        <button type="button" data-mpanel="matcher" class="m-nav-item px-3 py-2 rounded-md text-left font-label text-label-md text-light-on-primary-container">Find Matches &amp; Rules</button>
+        <button type="button" data-mpanel="cms" class="m-nav-item px-3 py-2 rounded-md text-left font-label text-label-md text-light-on-primary-container">Website Content</button>
+        <button type="button" data-mpanel="enquiries" class="m-nav-item px-3 py-2 rounded-md text-left font-label text-label-md text-light-on-primary-container">Student Enquiries</button>
+        <button type="button" data-mpanel="supabase" class="m-nav-item px-3 py-2 rounded-md text-left font-label text-label-md text-light-on-primary-container">Supabase Backend</button>
+        <a href="../admin-login-mobile/AdminLoginMobile.html" class="px-3 py-2 rounded-md font-label text-label-md text-light-secondary-container">Sign out</a>
+      </nav>
+
+      <!-- Quick Module Switcher Strip -->
+      <div class="bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-2 border-t border-light-outline-variant flex items-center gap-gutter-xs overflow-x-auto">
+        <button type="button" data-mpanel="overview" class="m-pill shrink-0 px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Overview</button>
+        <button type="button" data-mpanel="colleges" class="m-pill shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Colleges</button>
+        <button type="button" data-mpanel="courses" class="m-pill shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Courses</button>
+        <button type="button" data-mpanel="matcher" class="m-pill shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Matcher</button>
+        <button type="button" data-mpanel="cms" class="m-pill shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">CMS</button>
+        <button type="button" data-mpanel="enquiries" class="m-pill shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Enquiries</button>
+        <button type="button" data-mpanel="supabase" class="m-pill shrink-0 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Supabase</button>
+      </div>
+    </header>
+
+    <div id="m-toast" hidden role="status" class="mx-gutter-md mt-gutter-md rounded-lg bg-light-primary text-light-on-primary px-gutter-md py-2 flex items-center justify-between gap-gutter-sm">
+      <span id="m-toast-msg" data-design-text-token="body-sm" class="font-body text-body-sm">Synced to public store.</span>
+      <button type="button" id="m-close-toast" aria-label="Close" class="text-light-secondary-container">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Overview -->
+      <section id="mpanel-overview" class="m-panel flex flex-col gap-gutter-md">
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface">
+          <span data-design-text-token="headline-lg-mobile">Admin overview</span>
+        </h1>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Colleges</span>
+            <p id="m-kpi-colleges" data-design-text-token="headline-lg-mobile" class="font-mono text-headline-lg-mobile text-light-on-surface tabular-nums mt-1">4</p>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Courses</span>
+            <p id="m-kpi-courses" data-design-text-token="headline-lg-mobile" class="font-mono text-headline-lg-mobile text-light-on-surface tabular-nums mt-1">4</p>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Enquiries</span>
+            <p id="m-kpi-enquiries" data-design-text-token="headline-lg-mobile" class="font-mono text-headline-lg-mobile text-light-on-surface tabular-nums mt-1">3</p>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Cities</span>
+            <p id="m-kpi-cities" data-design-text-token="headline-lg-mobile" class="font-mono text-headline-lg-mobile text-light-on-surface tabular-nums mt-1">3</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Colleges & Cities -->
+      <section id="mpanel-colleges" hidden class="m-panel flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface">Colleges &amp; Cities</h2>
+        </div>
+        <form id="m-add-college-form" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Quick add college</span>
+          <input id="m-col-name" required placeholder="College name" class="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-sm">
+          <input id="m-col-city" required placeholder="City, State (e.g. Hyderabad, Telangana)" class="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-sm">
+          <input id="m-col-fee" required value="₹1.6L – ₹2.2L / yr" class="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-sm">
+          <button type="submit" class="py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Add college</button>
+        </form>
+        <div id="m-colleges-cards" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+
+      <!-- Courses & Categories -->
+      <section id="mpanel-courses" hidden class="m-panel flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface">Courses &amp; Categories</h2>
+        <form id="m-add-course-form" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Quick add course</span>
+          <input id="m-crs-title" required placeholder="Course title" class="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-sm">
+          <input id="m-crs-cat" required value="Engineering &amp; Technology" class="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-sm">
+          <input id="m-crs-fee" required value="₹1.8L / yr" class="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-sm">
+          <button type="submit" class="py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Add course</button>
+        </form>
+        <div id="m-courses-cards" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+
+      <!-- Matcher & Rules -->
+      <section id="mpanel-matcher" hidden class="m-panel flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface">Find Matches &amp; Rules</h2>
+        <form id="m-rules-form" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <label class="font-label text-label-sm">Study area weight (%)</label>
+          <input id="m-rule-study" type="number" class="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-md">
+          <label class="font-label text-label-sm">Location weight (%)</label>
+          <input id="m-rule-loc" type="number" class="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-md">
+          <label class="font-label text-label-sm">Budget weight (%)</label>
+          <input id="m-rule-bud" type="number" class="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-md">
+          <button type="submit" class="py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Save rules</button>
+        </form>
+        <div id="m-questions-cards" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+
+      <!-- Website Content (CMS) -->
+      <section id="mpanel-cms" hidden class="m-panel flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface">Website Content</h2>
+        <form id="m-cms-form" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <label class="font-label text-label-sm">Announcement badge</label>
+          <input id="m-cms-badge" type="text" class="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-sm">
+          <label class="font-label text-label-sm">Hero headline</label>
+          <input id="m-cms-headline" type="text" class="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-sm">
+          <label class="font-label text-label-sm">Support email</label>
+          <input id="m-cms-email" type="email" class="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-sm">
+          <button type="submit" class="py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Publish to website</button>
+        </form>
+      </section>
+
+      <!-- Enquiries -->
+      <section id="mpanel-enquiries" hidden class="m-panel flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface">Student Enquiries</h2>
+        <div id="m-enquiries-cards" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+
+      <!-- Supabase -->
+      <section id="mpanel-supabase" hidden class="m-panel flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface">Supabase Backend</h2>
+        <form id="m-sb-form" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <input id="m-sb-url" type="url" placeholder="https://your-project.supabase.co" class="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-md">
+          <input id="m-sb-key" type="password" placeholder="Supabase Anon Key" class="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-md">
+          <button type="submit" class="py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Save connection</button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var STORE_KEY = 'arthaprakriya_cms_v1';
+      var FALLBACK = {
+        cities: [{ id: 'c1', name: 'Bengaluru', state: 'Karnataka' }, { id: 'c2', name: 'Chennai', state: 'Tamil Nadu' }, { id: 'c3', name: 'Vijayawada', state: 'Andhra Pradesh' }],
+        colleges: [
+          { id: 'atria', name: 'Atria Institute of Technology', city: 'Bengaluru, Karnataka', study: 'Engineering & Technology', fee: '₹1.8L – ₹2.4L / yr' },
+          { id: 'kaveri-med', name: 'Kaveri Institute of Health Sciences', city: 'Chennai, Tamil Nadu', study: 'Medical & Health Sciences', fee: '₹1.4L – ₹2.9L / yr' },
+          { id: 'nalanda-arts', name: 'Nalanda College of Liberal Arts', city: 'Bengaluru, Karnataka', study: 'Arts & Humanities', fee: '₹1.1L – ₹1.6L / yr' }
+        ],
+        courses: [
+          { id: 'crs1', title: 'B.E. Computer Science & AI', category: 'Engineering & Technology', fee: '₹2.4L / yr' },
+          { id: 'crs2', title: 'B.Sc. Nursing & Allied Health', category: 'Medical & Health Sciences', fee: '₹1.9L / yr' }
+        ],
+        questions: [
+          { id: 'q1', step: 1, prompt: 'Which study area interests you most?', options: ['Engineering & Technology', 'Medical & Health Sciences', 'Arts & Humanities'] },
+          { id: 'q2', step: 2, prompt: 'Preferred South India region?', options: ['Bengaluru, Karnataka', 'Chennai, Tamil Nadu', 'Andhra Pradesh'] }
+        ],
+        rules: { studyWeight: 45, locationWeight: 30, budgetWeight: 25 },
+        cms: { tickerBadge: 'Admissions Open 2027–28', heroHeadline: 'Find the college that shapes your future.', contactEmail: 'hello@arthaprakriya.com' },
+        enquiries: [
+          { id: 'enq1', student: 'Aarav Nair', interest: 'Engineering & Technology', city: 'Bengaluru', status: 'New' },
+          { id: 'enq2', student: 'Priya Reddy', interest: 'Medical & Health Sciences', city: 'Chennai', status: 'Scheduled' }
+        ]
+      };
+
+      function load() {
+        try {
+          var r = localStorage.getItem(STORE_KEY);
+          if (r) return JSON.parse(r);
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(FALLBACK));
+      }
+      var state = load();
+
+      function save(msg) {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+        render();
+        if (msg) {
+          document.getElementById('m-toast-msg').textContent = msg;
+          document.getElementById('m-toast').hidden = false;
+        }
+      }
+
+      document.getElementById('m-close-toast').addEventListener('click', function () {
+        document.getElementById('m-toast').hidden = true;
+      });
+
+      var drawer = document.getElementById('m-admin-drawer');
+      var menuBtn = document.getElementById('m-admin-menu-btn');
+      menuBtn.addEventListener('click', function () {
+        var h = drawer.hidden;
+        drawer.hidden = !h;
+        menuBtn.setAttribute('aria-expanded', h ? 'true' : 'false');
+      });
+
+      function switchMobilePanel(key) {
+        document.querySelectorAll('.m-panel').forEach(function (p) { p.hidden = p.id !== 'mpanel-' + key; });
+        document.querySelectorAll('.m-pill').forEach(function (b) {
+          var active = b.dataset.mpanel === key;
+          b.classList.toggle('bg-light-primary', active);
+          b.classList.toggle('text-light-on-primary', active);
+          b.classList.toggle('bg-light-surface-container-low', !active);
+          b.classList.toggle('border', !active);
+          b.classList.toggle('border-light-outline-variant', !active);
+        });
+        drawer.hidden = true;
+      }
+
+      document.querySelectorAll('[data-mpanel]').forEach(function (btn) {
+        btn.addEventListener('click', function () { switchMobilePanel(btn.dataset.mpanel); });
+      });
+
+      function render() {
+        document.getElementById('m-kpi-colleges').textContent = state.colleges.length;
+        document.getElementById('m-kpi-courses').textContent = state.courses.length;
+        document.getElementById('m-kpi-enquiries').textContent = state.enquiries.length;
+        document.getElementById('m-kpi-cities').textContent = (state.cities || []).length;
+
+        document.getElementById('m-colleges-cards').innerHTML = state.colleges.map(function (c) {
+          return '<div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">' +
+            '<div><p class="font-title text-title-md text-light-on-surface">' + c.name + '</p><p class="font-body text-body-sm text-light-on-surface-variant">' + c.city + ' · ' + c.fee + '</p></div>' +
+            '<button type="button" data-mdel-col="' + c.id + '" class="text-light-error font-label text-label-sm shrink-0">Delete</button>' +
+          '</div>';
+        }).join('');
+        document.querySelectorAll('[data-mdel-col]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            state.colleges = state.colleges.filter(function (x) { return x.id !== b.dataset.mdelCol; });
+            save('College deleted.');
+          });
+        });
+
+        document.getElementById('m-courses-cards').innerHTML = state.courses.map(function (c) {
+          return '<div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">' +
+            '<div><p class="font-title text-title-md text-light-on-surface">' + c.title + '</p><p class="font-body text-body-sm text-light-on-surface-variant">' + c.category + ' · ' + c.fee + '</p></div>' +
+            '<button type="button" data-mdel-crs="' + c.id + '" class="text-light-error font-label text-label-sm shrink-0">Delete</button>' +
+          '</div>';
+        }).join('');
+        document.querySelectorAll('[data-mdel-crs]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            state.courses = state.courses.filter(function (x) { return x.id !== b.dataset.mdelCrs; });
+            save('Course deleted.');
+          });
+        });
+
+        document.getElementById('m-rule-study').value = state.rules.studyWeight;
+        document.getElementById('m-rule-loc').value = state.rules.locationWeight;
+        document.getElementById('m-rule-bud').value = state.rules.budgetWeight;
+
+        document.getElementById('m-questions-cards').innerHTML = (state.questions || []).map(function (q) {
+          return '<div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md"><p class="font-mono text-mono-md text-light-primary">Step ' + q.step + '</p><p class="font-title text-title-md text-light-on-surface">' + q.prompt + '</p></div>';
+        }).join('');
+
+        document.getElementById('m-cms-badge').value = state.cms.tickerBadge || '';
+        document.getElementById('m-cms-headline').value = state.cms.heroHeadline || '';
+        document.getElementById('m-cms-email').value = state.cms.contactEmail || '';
+
+        document.getElementById('m-enquiries-cards').innerHTML = state.enquiries.map(function (e) {
+          return '<div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">' +
+            '<div><p class="font-title text-title-md text-light-on-surface">' + e.student + '</p><p class="font-body text-body-sm text-light-on-surface-variant">' + e.interest + ' · ' + e.status + '</p></div>' +
+            '<button type="button" data-mdel-enq="' + e.id + '" class="text-light-error font-label text-label-sm shrink-0">Remove</button>' +
+          '</div>';
+        }).join('');
+        document.querySelectorAll('[data-mdel-enq]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            state.enquiries = state.enquiries.filter(function (x) { return x.id !== b.dataset.mdelEnq; });
+            save('Enquiry removed.');
+          });
+        });
+      }
+
+      document.getElementById('m-add-college-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.colleges.unshift({
+          id: 'col-' + Date.now(),
+          name: document.getElementById('m-col-name').value.trim(),
+          city: document.getElementById('m-col-city').value.trim(),
+          study: 'Engineering & Technology',
+          fee: document.getElementById('m-col-fee').value.trim()
+        });
+        e.target.reset();
+        save('College added.');
+      });
+
+      document.getElementById('m-add-course-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.courses.unshift({
+          id: 'crs-' + Date.now(),
+          title: document.getElementById('m-crs-title').value.trim(),
+          category: document.getElementById('m-crs-cat').value.trim(),
+          fee: document.getElementById('m-crs-fee').value.trim()
+        });
+        e.target.reset();
+        save('Course added.');
+      });
+
+      document.getElementById('m-rules-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.rules.studyWeight = Number(document.getElementById('m-rule-study').value) || 45;
+        state.rules.locationWeight = Number(document.getElementById('m-rule-loc').value) || 30;
+        state.rules.budgetWeight = Number(document.getElementById('m-rule-bud').value) || 25;
+        save('Matching rules saved.');
+      });
+
+      document.getElementById('m-cms-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.cms.tickerBadge = document.getElementById('m-cms-badge').value.trim();
+        state.cms.heroHeadline = document.getElementById('m-cms-headline').value.trim();
+        state.cms.contactEmail = document.getElementById('m-cms-email').value.trim();
+        save('Website content published.');
+      });
+
+      document.getElementById('m-sb-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        try {
+          localStorage.setItem('arthaprakriya_supabase_cfg', JSON.stringify({
+            url: document.getElementById('m-sb-url').value.trim(),
+            key: document.getElementById('m-sb-key').value.trim()
+          }));
+        } catch (err) {}
+        save('Supabase config saved.');
+      });
+
+      render();
+
+      var mNotifBtn = document.getElementById('m-notif-btn');
+      var mNotifPopover = document.getElementById('m-notif-popover');
+      var mNotifBadge = document.getElementById('m-notif-badge');
+      var mNotifList = document.getElementById('m-notif-list');
+      var mLivePopup = document.getElementById('m-live-popup');
+
+      function getNotifs() {
+        if (Array.isArray(state.notifications) && state.notifications.length) return state.notifications;
+        return [{ id: 'n_seed_1', student: 'Aarav Nair', interest: 'Engineering & Technology', city: 'Bengaluru', time: '2m ago', read: false }];
+      }
+
+      function renderNotifs(triggerPopup) {
+        var list = getNotifs();
+        var unread = list.filter(function (n) { return !n.read; });
+        mNotifBadge.textContent = unread.length;
+        mNotifBadge.hidden = unread.length === 0;
+        mNotifList.innerHTML = list.slice(0, 5).map(function (n) {
+          return '<div class="rounded-lg p-2 ' + (n.read ? 'bg-light-surface-container-low' : 'bg-light-secondary-container/25 border border-light-secondary-container') + '">' +
+            '<div class="flex items-center justify-between gap-2"><span class="font-title text-title-md text-light-on-surface">' + n.student + '</span><span class="font-label text-label-sm text-light-on-surface-variant">' + (n.time || 'Now') + '</span></div>' +
+            '<p class="font-body text-body-sm text-light-on-surface-variant">' + n.interest + ' · ' + n.city + '</p>' +
+          '</div>';
+        }).join('');
+        if (triggerPopup && unread.length > 0 && mLivePopup) {
+          document.getElementById('m-popup-student').textContent = unread[0].student + ' requested counselling';
+          document.getElementById('m-popup-meta').textContent = unread[0].interest + ' · ' + unread[0].city;
+          mLivePopup.hidden = false;
+        }
+      }
+
+      mNotifBtn.addEventListener('click', function () {
+        var h = mNotifPopover.hidden;
+        mNotifPopover.hidden = !h;
+        mNotifBtn.setAttribute('aria-expanded', h ? 'true' : 'false');
+      });
+
+      document.getElementById('m-mark-read-btn').addEventListener('click', function () {
+        state.notifications = getNotifs().map(function (n) { n.read = true; return n; });
+        mLivePopup.hidden = true;
+        save();
+        renderNotifs(false);
+      });
+
+      document.getElementById('m-sim-enq-btn').addEventListener('click', function () {
+        var sample = { id: 'notif_' + Date.now(), student: 'Kavya Sharma', interest: 'Engineering & Technology', city: 'Bengaluru', time: 'Just now', read: false };
+        if (!Array.isArray(state.notifications)) state.notifications = getNotifs();
+        state.notifications.unshift(sample);
+        state.enquiries.unshift({ id: 'enq_' + Date.now(), student: sample.student, interest: sample.interest, city: sample.city, status: 'New' });
+        mNotifPopover.hidden = true;
+        save('New enquiry received!');
+        renderNotifs(true);
+      });
+
+      document.getElementById('m-popup-dismiss').addEventListener('click', function () { mLivePopup.hidden = true; });
+      document.getElementById('m-popup-view').addEventListener('click', function () {
+        mLivePopup.hidden = true;
+        switchMobilePanel('enquiries');
+      });
+
+      window.addEventListener('storage', function (ev) {
+        if (ev.key === STORE_KEY) {
+          state = load();
+          render();
+          renderNotifs(true);
+        }
+      });
+
+      renderNotifs(true);
+    })();
+  </script>
+
+  <div id="m-live-popup" hidden role="alert" class="fixed bottom-4 inset-x-4 z-50 rounded-xl bg-light-primary text-light-on-primary border border-light-secondary-container shadow-2xl p-gutter-md flex flex-col gap-2">
+    <div class="flex items-start justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-title-md text-light-secondary-container" aria-hidden="true">notifications_active</span>
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary-container block">New Public Enquiry</span>
+          <p id="m-popup-student" data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary">Aarav Nair requested counselling</p>
+        </div>
+      </div>
+      <button type="button" id="m-popup-dismiss" aria-label="Dismiss" class="text-light-on-primary-container">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <p id="m-popup-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Engineering &amp; Technology · Bengaluru</p>
+    <div class="flex justify-end">
+      <button type="button" id="m-popup-view" data-design-text-token="label-sm" class="px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">View Enquiry</button>
+    </div>
+  </div>
+
+
+</body></html>
